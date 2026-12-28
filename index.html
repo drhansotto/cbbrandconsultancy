@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CB Brand Consultancy</title>
+<meta name="claude:search" content="One-page website for a brand and leadership consultancy. Scroll through who she works with, about and testimonials, ways to work together, a three-step brand growth path, insights and contact details. Earthy olive, sand and rust palette with scroll animations, counters and a moving logo. Similar to a consultant portfolio or landing page.">
+<meta name="description" content="Designing Leadership-Led Brand, Culture & Change">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#E6E3DD; --paper:#EFEDE8; --ink:#171A12;
+  --olive:#2F3B21; --olive-deep:#232c18; --rust:#7B3828; --brown:#7A5829;
+  --muted:#575A4D; --line:rgba(47,59,33,.2); --line-light:rgba(230,227,221,.24);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* one type scale */
+  --t-h1:clamp(34px,4.2vw,56px); --t-h2:clamp(28px,3vw,40px); --t-statement:clamp(21px,2vw,26px);
+  --t-lead:20px; --t-body:18px; --t-small:14px; --t-label:12px;
+  --max:1200px; --r:16px; --r-btn:999px; --pad:136px; --join:44px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font);background:var(--sand);color:var(--ink);font-size:var(--t-body);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+section{padding:var(--pad) 0;position:relative}
+/* stacked-sheet joins: every section slides over the previous one with a rounded top edge */
+main>section,main>.band{padding-bottom:calc(var(--pad) + var(--join))}
+main>section{background:var(--sand)}
+main>section:not(.hero),main>.band,footer{border-radius:var(--join) var(--join) 0 0;margin-top:calc(var(--join) * -1);position:relative}
+h1,h2,h3{font-weight:500;letter-spacing:-.022em;color:var(--olive)}
+h1{font-size:var(--t-h1);line-height:1.06;letter-spacing:-.03em}
+h2{font-size:var(--t-h2);line-height:1.12}
+h3{font-size:var(--t-statement);line-height:1.25}
+.label{font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--rust)}
+.statement-text{font-size:var(--t-statement);line-height:1.35;font-weight:400}
+.lead{font-size:var(--t-lead);line-height:1.6;color:var(--muted)}
+
+/* consistent section head: title left, intro right */
+.sec-head{display:grid;grid-template-columns:4fr 8fr;gap:64px;align-items:start;padding-bottom:80px}
+.sec-head .lead{max-width:620px;padding-top:6px}
+
+/* buttons & links */
+.btn{display:inline-flex;align-items:center;gap:14px;padding:15px 28px;border-radius:var(--r-btn);font-weight:500;font-size:15px;text-decoration:none;border:1px solid transparent;transition:background .3s,color .3s,border-color .3s;min-height:50px;cursor:pointer}
+.btn .ar,.tlink .ar{display:inline-block;transition:transform .3s}
+.btn:hover .ar,.tlink:hover .ar{transform:translateX(5px)}
+.btn{will-change:transform}.btn:active{transform:scale(.97)}
+.btn-solid{background:var(--olive);color:var(--sand)}
+.btn-solid:hover{background:var(--rust)}
+.btn-line{border-color:var(--olive);color:var(--olive)}
+.btn-line:hover{background:var(--olive);color:var(--sand)}
+.btn-rust{background:var(--rust);color:#fff}
+.btn-rust:hover{background:var(--olive)}
+.btn-light{background:var(--sand);color:var(--olive)}
+.btn-light:hover{background:#fff}
+.tlink{display:inline-flex;gap:10px;align-items:center;font-weight:500;font-size:15px;text-decoration:none;color:var(--olive);padding:6px 0;border-bottom:1px solid currentColor;min-height:36px}
+.tlink:hover{color:var(--rust)}
+.on-dark .tlink{color:var(--sand)}
+.on-dark .tlink:hover{color:#E9B8A5}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* NAV */
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--rust);width:0;z-index:60}
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(230,227,221,.97);border-bottom:1px solid transparent;transition:border-color .3s,padding .3s;padding:16px 0}
+.nav.solid{border-color:var(--line);padding:10px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--olive);font-weight:500;letter-spacing:.03em;font-size:var(--t-small);white-space:nowrap}
+.brand img{width:38px;height:38px}
+.menu{display:flex;gap:24px;list-style:none;align-items:center;white-space:nowrap}
+.menu a{font-size:var(--t-label);letter-spacing:.12em;text-transform:uppercase;font-weight:500;text-decoration:none;color:var(--ink);padding:6px 0;position:relative}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--rust);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.menu a:hover::after,.menu a.active::after{transform:scaleX(1)}
+.menu .cta a{border:1px solid var(--olive);color:var(--olive);padding:11px 20px;border-radius:var(--r-btn);transition:.3s}
+.menu .cta a::after{display:none}
+.menu .cta a:hover{background:var(--olive);color:var(--sand)}
+.burger{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;color:var(--olive)}
+.burger span{display:block;width:24px;height:1.5px;background:currentColor;margin:6px auto}
+
+/* LOGO PIECES */
+.logo3{position:relative;width:100%;aspect-ratio:1}
+.piece{position:absolute;inset:0;display:block}
+.piece img{display:block;width:100%;height:100%}
+
+/* HERO */
+.hero{padding:176px 0 calc(var(--pad) + var(--join));overflow:hidden}
+.hero-top{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+.hero .kicker{display:flex;align-items:center;gap:16px}
+.hero .kicker::after{content:"";height:1px;width:60px;background:var(--rust)}
+.hero h1{margin:32px 0 52px}
+.hero h1 span{color:var(--rust);white-space:nowrap}
+.hero .big{padding-top:40px;border-top:1px solid var(--line);color:var(--ink);margin-bottom:28px}
+.hero .big em{display:block;font-style:normal;color:var(--rust);font-weight:500}
+.hero .logo3{max-width:430px;margin-left:auto}
+.hero .logo3 .piece{animation:assemble 2s cubic-bezier(.65,0,.2,1) both}
+.hero .logo3 .p-ring{animation-delay:.18s}.hero .logo3 .p-dot{animation-delay:.36s}
+@keyframes assemble{from{opacity:0;transform:translateX(var(--sx)) scale(.9)}30%{opacity:1}to{opacity:1;transform:none}}
+.gaps{margin-top:120px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.gaps p{padding-top:28px;border-top:2px solid var(--line);transition:border-color .6s;font-size:var(--t-lead);line-height:1.45;color:var(--ink);font-weight:500}
+.gaps p.on{border-color:var(--rust)}
+.hero-bottom{margin-top:96px;display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:end}
+.hero-bottom .copy{display:grid;gap:24px;max-width:640px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:28px 36px;align-items:center}
+
+/* STAT BAND */
+.band{background:var(--olive);color:var(--sand);padding:var(--pad) 0}
+.stat{display:grid;grid-template-columns:minmax(280px,5fr) 7fr;gap:72px;align-items:center}
+.stat .num{font-weight:300;font-size:clamp(80px,11vw,150px);line-height:.85;letter-spacing:-.05em;color:#E9B8A5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat blockquote{font-size:var(--t-statement);line-height:1.35;font-weight:400}
+.stat cite{display:block;margin-top:18px;font-style:normal;font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.core-row{margin-top:112px;padding-top:88px;border-top:1px solid var(--line-light);display:grid;grid-template-columns:minmax(280px,5fr) 7fr;gap:48px;align-items:center}
+.align{position:relative;width:170px;aspect-ratio:1;margin-left:60px;background:var(--sand);border-radius:28px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.align .piece{inset:22px}
+.align .piece img{width:100%;height:100%}
+.core{font-size:var(--t-statement);line-height:1.35}
+.core span{display:block;color:#E9B8A5}
+
+/* WHO */
+#who .sec-head{grid-template-columns:1fr;gap:20px;max-width:760px}
+.rows{list-style:none;display:grid;gap:12px}
+.rows li{display:flex;gap:18px;align-items:center;background:var(--paper);border-radius:20px;padding:20px 28px;font-size:var(--t-lead);line-height:1.45;transition:background .45s,color .45s,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.rows li::before{content:"";flex:0 0 12px;height:12px;border-radius:50%;background:var(--rust);transition:background .4s}
+@media (hover:hover){.rows li:hover{background:var(--olive);color:var(--sand);transform:translateY(-3px);box-shadow:0 16px 34px rgba(35,44,24,.16)}.rows li:hover::before{background:#E9B8A5}}
+#who .sec-head{padding-bottom:40px}
+.who-close{margin-top:64px;max-width:780px;color:var(--olive)}
+
+/* ABOUT */
+.about{background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:4fr 8fr;gap:80px;align-items:start}
+.photo{border-radius:var(--r);overflow:hidden;background:#d8d4cb}
+.photo.reveal img{transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.photo.reveal.in img{transform:none}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 16%}
+.about-copy{max-width:700px}
+.about-copy h2{margin-bottom:40px}
+.about-copy p{margin-top:26px;color:#2c3025}
+.about-copy .pull{margin:44px 0 20px;padding-left:22px;border-left:2px solid var(--rust);color:var(--olive)}
+.about-copy .pull em{display:block;font-style:normal;color:var(--rust)}
+.about-copy .strong{font-weight:600;color:var(--olive)}
+.praise{margin-top:144px;padding-top:56px;border-top:1px solid var(--olive)}
+.praise-head{display:flex;justify-content:flex-end;gap:10px;margin-bottom:48px}
+.arrows button{width:48px;height:48px;border:1px solid var(--olive);background:none;cursor:pointer;font-size:18px;transition:.3s;color:var(--olive);border-radius:50%}
+.arrows button:hover{background:var(--olive);color:var(--sand)}
+.track{display:flex;gap:56px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 0 28px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.tcard{transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s;flex:0 0 min(400px,84%);min-width:0;scroll-snap-align:start;border-top:2px solid var(--line);padding-top:32px;display:flex;flex-direction:column;gap:36px;justify-content:space-between}
+.tcard:hover{transform:translateY(-6px);border-color:var(--rust)}
+.tcard q{font-size:var(--t-body);line-height:1.6;quotes:none;color:var(--ink)}
+.tcard .who{font-size:var(--t-small);line-height:1.5;color:var(--muted)}
+.tcard .who b{display:block;color:var(--olive);font-weight:600}
+.tprog{height:1px;background:var(--line);position:relative}
+.tprog span{position:absolute;left:0;top:-1px;height:3px;background:var(--rust);width:25%;transition:left .15s}
+.about-cta{margin-top:88px;display:flex;flex-wrap:wrap;gap:22px 30px;align-items:center}
+
+/* WAYS */
+/* WAYS: compact numbered cards */
+.ways-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.way{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--paper);border-radius:24px;padding:30px 32px 28px;transition:background .45s,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.way .num{font-size:var(--t-label);letter-spacing:.2em;font-weight:600;color:var(--rust);transition:color .4s}
+.way h3{font-size:22px}
+.way p{color:var(--muted);font-size:16px;line-height:1.6;flex:1;transition:color .4s}
+.way .btn{align-self:flex-start;min-height:44px;padding:11px 22px;font-size:14px;margin-top:6px}
+@media (hover:hover){
+  .way:hover{background:var(--olive);transform:translateY(-6px);box-shadow:0 22px 44px rgba(35,44,24,.18)}
+  .way:hover h3{color:var(--sand)}.way:hover p{color:rgba(230,227,221,.85)}.way:hover .num{color:#E9B8A5}
+  .way:hover .btn{background:var(--sand);color:var(--olive);border-color:var(--sand)}
+}
+/* INSIGHTS: article previews */
+.art-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.art{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--paper);border-radius:24px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.art .cover{position:relative;height:190px;overflow:hidden;background:var(--c)}
+.art .cover img{position:absolute;right:-6%;bottom:-38%;width:78%;max-width:340px;transform:rotate(-8deg);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.art .cover img.b{left:-10%;right:auto;top:-45%;bottom:auto;width:46%;opacity:.9;transform:rotate(20deg)}
+.art .chip{position:absolute;left:20px;top:20px;z-index:1;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;background:var(--sand);color:var(--olive);padding:7px 13px;border-radius:999px}
+.art .body{display:flex;flex-direction:column;gap:12px;padding:28px 30px 30px;flex:1}
+.art h3{font-size:22px;line-height:1.28}
+.art p{color:var(--muted);font-size:16px;line-height:1.6;flex:1}
+.art .btn{align-self:flex-start;min-height:44px;padding:11px 22px;font-size:14px;margin-top:6px}
+@media (hover:hover){
+  .art:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(35,44,24,.16)}
+  .art:hover .cover img{transform:rotate(2deg) scale(1.08)}
+  .art:hover .cover img.b{transform:rotate(-10deg) scale(1.1)}
+  .art:hover .btn{background:var(--olive);color:var(--sand)}
+}
+.begin{margin-top:88px;padding-top:56px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+
+/* APPROACH */
+.approach{background:var(--olive);color:var(--sand)}
+.approach h2,.approach h3{color:var(--sand)}
+.approach .lead{color:rgba(230,227,221,.82)}
+.path-title{margin-bottom:48px;color:#E9B8A5}
+.stage{position:relative;background:var(--sand);border-radius:32px;height:clamp(220px,26vw,330px);margin-bottom:72px;overflow:hidden}
+.stage .sp{position:absolute;top:50%;left:50%;width:min(62%,300px);aspect-ratio:1;margin:calc(min(62%,300px)/-2) 0 0 calc(min(62%,300px)/-2);will-change:transform,opacity}
+.stage .sp img{width:100%;height:100%}
+.stage .sp{transition:opacity .4s}
+.stage .cap{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:10px}
+.stage .cap span{font-size:var(--t-label);letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--olive);opacity:.35;padding:7px 14px;border-radius:999px;border:1px solid transparent;transition:.4s}
+.stage .cap span.on{opacity:1;background:var(--olive);color:var(--sand)}
+.step .tile{transition:transform .4s,background .4s}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:72px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:36px;height:1px;background:var(--line-light)}
+.steps::after{content:"";position:absolute;left:0;top:35px;height:3px;width:calc(var(--p,0)*100%);background:#E9B8A5}
+.step{position:relative}
+.step .tile{width:72px;height:72px;background:var(--sand);border-radius:20px;display:grid;place-items:center;position:relative;z-index:1;transition:transform .4s}
+.step .tile img{width:46px;height:46px;object-fit:contain}
+.step:hover .tile{transform:translateY(-4px)}
+.step .tag{display:block;margin:40px 0 16px;color:#E9B8A5}
+.step h3{margin-bottom:18px}
+.step p{color:rgba(230,227,221,.82)}
+.approach .stat{margin-top:136px;padding-top:88px;border-top:1px solid var(--line-light)}
+.pulse{margin-top:96px;padding-top:64px;border-top:1px solid var(--line-light);display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.pulse p{max-width:560px;font-size:var(--t-lead)}
+
+/* INSIGHTS */
+.hear{margin-top:88px;display:flex;flex-wrap:wrap;gap:20px 34px;align-items:center;justify-content:space-between}
+
+/* CONNECT */
+.connect{background:var(--rust);color:#fff;overflow:hidden;isolation:isolate}
+.connect-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.connect-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;mix-blend-mode:multiply;opacity:.3;filter:saturate(.6)}
+.connect-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--rust) 5%,rgba(123,56,40,.2))}
+.connect-grid{display:grid;grid-template-columns:7fr 5fr;gap:96px;align-items:end}
+.connect h2{color:#fff;font-size:var(--t-h1);line-height:1.06;letter-spacing:-.03em}
+.connect .copy{margin-top:44px;max-width:600px;font-size:var(--t-lead);color:rgba(255,255,255,.9)}
+.connect .copy strong{display:block;margin-top:18px;font-weight:600;color:#fff}
+.contact{background:rgba(70,30,20,.38);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);border-radius:28px;padding:36px;display:grid;gap:30px}
+.contact .name{font-size:var(--t-statement);font-weight:500;line-height:1.25}
+.contact .name span{display:block;font-size:var(--t-small);font-weight:400;opacity:.88;line-height:1.55;margin-top:8px}
+.contact a.mail{font-size:var(--t-lead);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);width:fit-content;padding-bottom:2px;display:block}
+.contact a.mail:hover{border-color:#fff}
+.contact .reach{display:grid;gap:12px}
+footer{background:var(--olive-deep);color:rgba(230,227,221,.75);padding:72px 0;font-size:var(--t-small)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+footer .f-brand{display:flex;gap:14px;align-items:center;color:var(--sand);letter-spacing:.06em;font-weight:500}
+footer .f-brand img{width:46px;height:46px;background:var(--sand);border-radius:12px;padding:5px}
+footer .priv{max-width:520px;margin-top:8px;line-height:1.6}
+
+/* RESPONSIVE */
+@media (max-width:1260px){
+  .menu{visibility:hidden;position:fixed;inset:0 0 0 auto;width:min(86vw,380px);background:var(--sand);flex-direction:column;align-items:flex-start;justify-content:center;gap:26px;padding:40px;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s;border-left:1px solid var(--line)}
+  .menu.open{transform:none;visibility:visible;transition-delay:0s}
+  .menu a{font-size:15px}
+  .burger{display:block;position:relative;z-index:70}
+}
+@media (max-width:1000px){
+  :root{--pad:96px;--join:28px}
+  .hero{padding-top:104px}
+  .hero-top,.hero-bottom,.sec-head,.about-grid,.connect-grid,.stat,.core-row{grid-template-columns:1fr;gap:34px}
+  .sec-head{gap:20px;padding-bottom:56px}
+  .hero .logo3{max-width:270px;margin:0 auto;order:-1}
+  .gaps{grid-template-columns:1fr;gap:28px;margin-top:80px}
+  .photo{max-width:420px}
+  .rows li{padding:16px 20px;border-radius:16px}
+  .align{margin-left:0;width:140px}
+  .ways-grid,.art-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:64px}
+  .steps::before{left:35px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .steps::after{left:34px;top:0;width:3px;height:calc(var(--p,0)*100%)}
+  .step{padding-left:100px}
+  .step .tile{position:absolute;left:0;top:0}
+  .step .tag{margin-top:0}
+  .praise-head{justify-content:flex-start}
+}
+@media (max-width:560px){
+  .wrap{padding:0 24px}
+  .connect-grid>*{min-width:0}
+  .contact a.mail{font-size:17px;overflow-wrap:anywhere;width:auto}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="CB Brand Consultancy home"><img src="assets/mark.png" alt="">CB BRAND CONSULTANCY</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#who">Who I work with</a></li>
+      <li><a href="#about">About me</a></li>
+      <li><a href="#ways">Ways to work together</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#insights">Insights</a></li>
+      <li class="cta"><a href="#connect">Let’s connect</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="kicker label reveal">CB BRAND CONSULTANCY</div>
+        <h1 class="reveal d1">Designing <span>Leadership-Led</span> Brand, Culture &amp; Change</h1>
+        <p class="big statement-text reveal d2">You don’t need more campaigns.<em>You need clarity.</em></p>
+        <p class="lead reveal d2">Most businesses don’t have a marketing problem - they have a brand alignment problem.</p>
+      </div>
+      <div class="logo3" id="heroLogo" role="img" aria-label="CB Brand Consultancy logo">
+        <span class="piece p-brush" style="--sx:30%"><img id="heroBrush" src="assets/brush.png" alt=""></span>
+        <span class="piece p-ring" style="--sx:0%"><img src="assets/ring.png" alt=""></span>
+        <span class="piece p-dot" style="--sx:-48%"><img src="assets/dot.png" alt=""></span>
+      </div>
+    </div>
+    <div class="gaps">
+      <p class="reveal">Leaders describe the brand one way.</p>
+      <p class="reveal d1">Teams interpret it another.</p>
+      <p class="reveal d2">Customers experience something entirely different.</p>
+    </div>
+    <div class="hero-bottom">
+      <div class="copy">
+        <p class="reveal">They talk about what they do, but struggle to articulate how they do it differently.</p>
+        <p class="reveal d1">I help close these gaps so your brand becomes a driver of performance and growth - from the inside-out.</p>
+      </div>
+      <div class="hero-cta reveal d2">
+        <a class="btn btn-solid" href="#connect">Let’s Connect</a>
+        <a class="btn btn-rust" href="#ways">Explore ways to work together</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="band on-dark">
+  <div class="wrap">
+    <div class="stat reveal">
+      <div class="num"><span data-count="82">82</span>%</div>
+      <blockquote>of customers say they trust a company more when its leaders live the values they communicate.<cite>Edelman Trust Monitor</cite></blockquote>
+    </div>
+    <div class="core-row">
+      <div class="align" id="align" role="img" aria-label="Three shapes of the logo moving into alignment">
+        <span class="piece p-brush" id="ab"><img src="assets/brush.png" alt=""></span>
+        <span class="piece p-ring" id="ar"><img src="assets/ring.png" alt=""></span>
+        <span class="piece p-dot" id="ad"><img src="assets/dot.png" alt=""></span>
+      </div>
+      <p class="core reveal">When the core is strong, branding gives it clarity.<span>Only then should marketing give it reach.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- WHO I WORK WITH -->
+<section id="who">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">Who I work with</h2>
+      <p class="lead reveal d1">I partner with organizations that want alignment, clarity, and a brand that truly works - especially when they:</p>
+    </div>
+    <ul class="rows">
+      <li class="reveal">struggle to clearly explain what makes them different</li>
+      <li class="reveal">knowing their values - but aren’t confident teams live them consistently</li>
+      <li class="reveal">see their brand one way while customers experience it another</li>
+      <li class="reveal">compete on price because value isn’t clearly articulated</li>
+      <li class="reveal">want stronger customer loyalty, referrals, and repeat business - not just more marketing</li>
+    </ul>
+    <p class="who-close statement-text reveal">Whether you’re building a company brand, evolving a legacy brand, or shaping a personal brand, everything starts with clarity at the core.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="photo reveal"><img src="assets/portrait.jpg" alt="Christina Balanon"></div>
+      <div class="about-copy">
+        <h2 class="reveal">About me</h2>
+        <p class="reveal">Through my experience shaping global brands, I learned something fundamental:</p>
+        <p class="pull statement-text reveal">Growth doesn’t stall because of marketing. <em>It stalls because of misalignment.</em></p>
+        <p class="reveal">I’ve led brand architecture, creative direction, leadership alignment, and customer experience work across complex portfolios.</p>
+        <p class="reveal">But what matters most to me is helping organizations create clarity and consistency - so teams feel connected and customers feel the difference.</p>
+        <p class="strong reveal">A powerful driver of growth.</p>
+        <p class="reveal">If we work together, you’ll get a strategic partner who brings both the craft of branding and the human insight needed to make it real.</p>
+      </div>
+    </div>
+
+    <div class="praise">
+      <div class="praise-head arrows"><button id="prev" aria-label="Previous testimonial">&larr;</button><button id="next" aria-label="Next testimonial">&rarr;</button></div>
+      <div class="track" id="track">
+        <figure class="tcard"><q>Few marketers in our space can match her deep experience, relentless energy and obvious talent... She’s a rare marketer, a true all-rounder who can build a brand from the ground up to create a market leader.</q><figcaption class="who"><b>Barney Jameson</b>Founder &amp; Director, The Inside Story</figcaption></figure>
+        <figure class="tcard"><q>Under her guidance we created magic and innovation for the Congress Rental Network... a calm power of force with amazing ideas.</q><figcaption class="who"><b>Renata Papadimitriou</b>Managing Director, The RP Corp &amp; Executive Director, CRN</figcaption></figure>
+        <figure class="tcard"><q>Christina had this way of pushing us toward customer obsession that felt natural, not forced... We delivered stronger work because we felt like partners in building something meaningful.</q><figcaption class="who"><b>Bryan Wilkins</b>Marketing Manager, Bosch</figcaption></figure>
+        <figure class="tcard"><q>Christina is very experienced in team transformation and in reshaping of business structures and post-merger integration challenges. She is well respected by her superiors, colleagues, customers, business partners and her team.</q><figcaption class="who"><b>Bernhard Schuster</b>Sr Consultant &amp; Former EVP S&amp;M / Board Member, Bosch</figcaption></figure>
+      </div>
+      <div class="tprog" aria-hidden="true"><span id="tbar"></span></div>
+    </div>
+    <div class="about-cta reveal">
+      <a class="btn btn-solid" href="#connect">Let’s start with a short conversation</a>
+      <a class="btn btn-rust" href="https://www.linkedin.com/in/christina-balanon" target="_blank" rel="noopener">Connect with me on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- WAYS TO WORK TOGETHER -->
+<section id="ways">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">Ways to work together</h2>
+      <p class="lead reveal d1">These engagements create clarity and alignment where it matters most.</p>
+    </div>
+    <div class="ways-grid">
+      <article class="way reveal d0"><span class="num">01</span><h3>Brand Sprints</h3><p>When you need fast, focused clarity - or you’re starting without a clear brand foundation.</p><a class="btn btn-line" href="mailto:christina@cbbrandconsultancy.com?subject=Start%20with%20a%20Sprint&body=Hi%20Christina%2C%0A%0AI%E2%80%99d%20like%20to%20start%20with%20a%20Brand%20Sprint.%20A%20bit%20about%20me%20and%20my%20brand%3A%0A%0A">Start with a SPRINT</a></article>
+      <article class="way reveal d1"><span class="num">02</span><h3>Brand Growth Program</h3><p>This is a full inside-out foundation that aligns leadership, teams, and customer experience for lasting growth.</p><a class="btn btn-line" href="mailto:christina@cbbrandconsultancy.com?subject=Explore%20the%20PATH%20-%20Brand%20Growth%20Program&body=Hi%20Christina%2C%0A%0AI%E2%80%99d%20like%20to%20explore%20the%20Brand%20Growth%20Program%20%28the%20PATH%29.%20A%20bit%20about%20me%20and%20my%20organization%3A%0A%0A">Explore the PATH</a></article>
+      <article class="way reveal d0"><span class="num">03</span><h3>Fractional Brand Leadership</h3><p>Strategic brand direction, communication clarity, and alignment without the full-time hire.</p><a class="btn btn-line" href="mailto:christina@cbbrandconsultancy.com?subject=Fractional%20Brand%20Leadership&body=Hi%20Christina%2C%0A%0AI%E2%80%99d%20like%20to%20discuss%20fractional%20brand%20leadership%20support.%20A%20bit%20about%20me%20and%20my%20organization%3A%0A%0A">Discuss fractional support</a></article>
+      <article class="way reveal d1"><span class="num">04</span><h3>Keynotes &amp; Workshops</h3><p>High-impact, practical sessions that activate Your Brand Growth Path and make it actionable for leaders and teams.</p><a class="btn btn-line" href="mailto:christina@cbbrandconsultancy.com?subject=Keynote%20%2F%20Workshop%20request&body=Hi%20Christina%2C%0A%0AI%E2%80%99d%20like%20to%20request%20a%20keynote%20or%20workshop.%20Event%20details%20%28date%2C%20audience%2C%20location%29%3A%0A%0A">Request a talk</a></article>
+    </div>
+    <div class="begin reveal"><h3>Not sure where to begin?</h3><a class="btn btn-solid" href="#connect">Let’s discuss what your brand needs most</a></div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach on-dark" id="approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">How the inside-out approach works</h2>
+      <p class="lead reveal d1">A strong brand isn’t built through marketing alone. It’s built through clarity, consistency, and trust. My work follows a simple but powerful progression:</p>
+    </div>
+    <div class="path">
+      <div class="path-title label reveal">Your Brand Growth Path</div>
+      <div class="stage reveal" id="stage" role="img" aria-label="The three shapes of the logo move together as the path progresses from Live to Share to Grow">
+        <span class="sp" id="sd"><img src="assets/dot.png" alt=""></span>
+        <span class="sp" id="sr"><img src="assets/ring.png" alt=""></span>
+        <span class="sp" id="sb"><img src="assets/brush.png" alt=""></span>
+        <div class="cap" aria-hidden="true"><span id="c0">Live</span><span id="c1">Share</span><span id="c2">Grow</span></div>
+      </div>
+      <div class="steps" id="steps">
+        <div class="step reveal"><div class="tile"><img src="assets/dot_s.png" alt=""></div><span class="tag label">Live</span><h3>Your Core</h3><p>What you stand for. The values and behaviors that guide leadership and decision-making.</p></div>
+        <div class="step reveal d1"><div class="tile"><img src="assets/ring_s.png" alt=""></div><span class="tag label">Share</span><h3>Your Connection</h3><p>How your brand is communicated and experienced across teams and customers.</p></div>
+        <div class="step reveal d2"><div class="tile"><img src="assets/brush_s.png" alt=""></div><span class="tag label">Grow</span><h3>Your Credibility</h3><p>The trust, loyalty, and momentum that follow when alignment is strong and consistent.</p></div>
+      </div>
+    </div>
+    <div class="stat reveal">
+      <div class="num"><span data-count="70">70</span>%</div>
+      <blockquote>of a customer’s perception of your brand is shaped by employee behavior.<cite>Gallup</cite></blockquote>
+    </div>
+    <div class="pulse reveal"><p>A quick brand pulse check shows exactly where you’ll have the biggest impact for your brand.</p><a class="btn btn-light" href="#connect">Let’s discuss what your brand needs most</a></div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="reveal">Insights</h2>
+      <p class="lead reveal d1">My thoughts on brand, leadership, and the people behind great experiences.</p>
+    </div>
+    <div class="art-grid">
+      <a class="art reveal d0" href="https://www.marketscale.com/industries/engineering-and-construction/authenticity-in-b2b-personal-branding/" target="_blank" rel="noopener"><div class="cover" style="--c:#7B3828"><span class="chip">Podcast · MarketScale</span><img src="assets/brush.png" alt=""><img class="b" src="assets/ring.png" alt=""></div><div class="body"><h3>The Power of Your Brand: Experts Talk Podcast from MarketScale</h3><p>A conversation on how authenticity, consistency, and human-centered leadership turn expertise into competitive advantage.</p><span class="btn btn-solid">Listen to the podcast</span></div></a>
+      <a class="art reveal d1" href="https://www.linkedin.com/posts/christina-balanon_leadership-brandstrategy-culture-activity-7399443065675005952-QKMH" target="_blank" rel="noopener"><div class="cover" style="--c:#2F3B21"><span class="chip">Post · LinkedIn</span><img src="assets/ring.png" alt=""><img class="b" src="assets/dot.png" alt=""></div><div class="body"><h3>Culture Isn’t a Feeling. It’s a Growth Strategy.</h3><p>We talk a lot about brand, customer experience, and transformation. But behind all of it sits something more fundamental.</p><span class="btn btn-solid">Read the post</span></div></a>
+      <a class="art reveal d0" href="https://www.linkedin.com/posts/christina-balanon_leadership-brandstrategy-transformation-activity-7391288552032174082-Nixb" target="_blank" rel="noopener"><div class="cover" style="--c:#7A5829"><span class="chip">Post · LinkedIn</span><img src="assets/dot.png" alt=""><img class="b" src="assets/ring.png" alt=""></div><div class="body"><h3>Start Inside to Strengthen the Outside</h3><p>When we talk about “brand,” most people think of logos, taglines, or campaigns.</p><span class="btn btn-solid">Read the post</span></div></a>
+      <a class="art reveal d1" href="https://www.linkedin.com/posts/christina-balanon_leadership-personalbranding-authenticity-activity-7397268738967797761-lKaR" target="_blank" rel="noopener"><div class="cover" style="--c:#E9B8A5"><span class="chip">Post · LinkedIn</span><img src="assets/brush.png" alt=""><img class="b" src="assets/ring.png" alt=""></div><div class="body"><h3>Authenticity Isn’t a Tagline. It’s a Track Record</h3><p>Across every brand I’ve shaped the pattern has always been the same: Authenticity isn't what you say. It's how you show up.</p><span class="btn btn-solid">Read the post</span></div></a>
+    </div>
+    <div class="hear reveal"><h3>Want to hear more?</h3><a class="btn btn-rust" href="https://www.linkedin.com/in/christina-balanon" target="_blank" rel="noopener">Follow me on LinkedIn for weekly brand insights</a></div>
+  </div>
+</section>
+
+<!-- LET'S CONNECT -->
+<section class="connect" id="connect">
+  <div class="connect-bg" aria-hidden="true"><img src="assets/pink.jpg" alt=""></div>
+  <div class="wrap">
+    <div class="connect-grid">
+      <div>
+        <h2 class="reveal">Ready to unlock the power of your brand? Let’s talk.</h2>
+        <div class="copy reveal d1">I help organizations bring clarity to values, teams, and customer experience - so brands move with intention, build trust that lasts, and grow with confidence.<strong>Let’s build a brand your customers trust and your team believes in.</strong></div>
+      </div>
+      <div class="contact reveal d2">
+        <div class="name">Christina Balanon<span>Founder, Brand Strategist &amp; Leadership Advisor<br>CB Brand Consultancy</span></div>
+        <div class="reach">
+          <a class="mail" href="mailto:christina@cbbrandconsultancy.com">christina@cbbrandconsultancy.com</a>
+          <a class="mail" href="tel:+12246195644">+1.224.619.5644</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand"><img src="assets/mark.png" alt="">CB BRAND CONSULTANCY</div>
+    <div><p>© 2026 CB Brand Consultancy LLC. All rights reserved.</p><p class="priv">Personal data is not collected or stored through this website. Any information shared by email or phone is used only to respond to inquiries.</p></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function clamp(v){return Math.max(0,Math.min(1,v));}
+  var nav=document.getElementById('nav'),bar=document.getElementById('progress'),menu=document.getElementById('menu'),burger=document.getElementById('burger');
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false);}});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('open')){menu.classList.remove('open');burger.setAttribute('aria-expanded',false);burger.focus();}});
+  /* reveal on scroll */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  /* active menu link */
+  var links=[].slice.call(document.querySelectorAll('.menu a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(function(x){if(x)so.observe(x);});
+  /* testimonials */
+  var track=document.getElementById('track'),tbar=document.getElementById('tbar');
+  function step(d){var c=track.querySelector('.tcard');track.scrollBy({left:d*(c.offsetWidth+(parseFloat(getComputedStyle(track).columnGap)||56)),behavior:'smooth'});}
+  document.getElementById('prev').addEventListener('click',function(){step(-1)});
+  document.getElementById('next').addEventListener('click',function(){step(1)});
+  function tprog(){var m=track.scrollWidth-track.clientWidth;var f=m>0?track.scrollLeft/m:0;var w=track.clientWidth/track.scrollWidth*100;tbar.style.width=w+'%';tbar.style.left=(f*(100-w))+'%';}
+  track.addEventListener('scroll',tprog,{passive:true});tprog();
+  /* counters */
+  function countUp(el){var to=+el.dataset.count,t0=null;if(reduce){el.textContent=to;return;}el.textContent='0';
+    (function f(t){if(!t0)t0=t;var k=clamp((t-t0)/1700);k=1-Math.pow(1-k,3);el.textContent=Math.round(to*k);if(k<1)requestAnimationFrame(f);})(performance.now());}
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);co.unobserve(e.target);}});},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el);});
+  /* hero statements */
+  [].slice.call(document.querySelectorAll('.gaps p')).forEach(function(p,i){setTimeout(function(){p.classList.add('on');},1800+i*650);});
+  /* scroll-linked motion */
+  var heroBrush=document.getElementById('heroBrush'),al=document.getElementById('align'),steps=document.getElementById('steps'),
+      ad=document.getElementById('ad'),ab=document.getElementById('ab'),stage=document.getElementById('stage'),sd=document.getElementById('sd'),sr=document.getElementById('sr'),sb=document.getElementById('sb'),c0=document.getElementById('c0'),c1=document.getElementById('c1'),c2=document.getElementById('c2'),
+      shots=[].slice.call(document.querySelectorAll('.pband img')),
+      stepEls=[].slice.call(document.querySelectorAll('.step')),ticking=false;
+  function frame(){
+    ticking=false;
+    var y=scrollY,h=innerHeight,max=document.documentElement.scrollHeight-h;
+    nav.classList.toggle('solid',y>30);
+    bar.style.width=(max>0?y/max*100:0)+'%';
+    if(heroBrush&&!reduce&&y<h*1.5){heroBrush.style.transform='rotate('+(y*.045)+'deg)';}
+    if(al){var r=al.getBoundingClientRect();var k=reduce?1:clamp(1-(r.top+r.height/2-h*.45)/(h*.45));k=1-Math.pow(1-k,2);var o=1-k;
+      ad.style.transform='translateX('+(-40*o)+'%)';
+      ab.style.transform='translateX('+(40*o)+'%)';}
+    if(steps){var r2=steps.getBoundingClientRect();var p=reduce?1:clamp((h*.7-r2.top)/(r2.height+h*.1));
+      steps.style.setProperty('--p',p.toFixed(3));
+}
+    if(stage){var r4=stage.getBoundingClientRect();var q=reduce?1:clamp(1-(r4.top+r4.height/2-h*.5)/(h*.4));q=1-Math.pow(1-q,2);
+      var o=1-q,sw=stage.clientWidth,spread=Math.min(sw*.3,300);
+      sd.style.transform='translateX('+(-spread*o)+'px) scale('+(.62+.38*q)+')';
+      sr.style.transform='translateX(0) scale('+(.62+.38*q)+')';
+      sb.style.transform='translateX('+(spread*o)+'px) scale('+(.62+.38*q)+')';
+      [c0,c1,c2].forEach(function(c,i){c.classList.toggle('on',q>=[0,.45,.9][i]&&(i==2||q<[.45,.9,2][i]));});}
+    if(!reduce){shots.forEach(function(el){var r3=el.parentElement.getBoundingClientRect();
+      if(r3.bottom<0||r3.top>h)return;var c=(r3.top+r3.height/2-h/2);el.style.transform='translateY('+(-c*.05)+'px)';});}
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
+  addEventListener('resize',frame);frame();
+})();
+</script>
+</body>
+</html>
